@@ -96,7 +96,19 @@ mv Gemfile.next.lock Gemfile.lock
 
 ---
 
-## Step 6: Run Full Test Suite
+## Step 6: Regenerate `db/schema.rb` in the New Format
+
+During the dual-boot window the committed schema was kept in the old version's format so the current boot could still `db:schema:load` it (see `references/ci-configuration.md` → "Schema Format Skew"). Now that only the new version remains, regenerate it so the header and dumper output match:
+
+```bash
+bundle exec rails db:schema:dump
+```
+
+This bumps the header (e.g. `ActiveRecord::Schema[7.1]` → `[8.0]`) and applies any dumper cosmetics of the new version. Review the diff: keep only the format changes, and treat any column-type churn (e.g. `integer` → `bigint`) as a **separate, deliberate decision** — that usually comes from a gem's migration helper, not the Rails bump, and may not match the actual production column. Add a real migration if you want to change the column; otherwise keep the committed type.
+
+---
+
+## Step 7: Run Full Test Suite
 
 Run the project's detected test command (see SKILL.md Key Principle #4). Pick the one that matches this project:
 
@@ -117,13 +129,13 @@ Ensure all tests pass without dual-boot.
 
 ---
 
-## Step 7: Update CI Configuration
+## Step 8: Update CI Configuration
 
 Remove the dual-boot CI job/matrix entry that ran tests with `BUNDLE_GEMFILE=Gemfile.next`.
 
 ---
 
-## Step 8: Commit Cleanup
+## Step 9: Commit Cleanup
 
 ```bash
 git add -A
