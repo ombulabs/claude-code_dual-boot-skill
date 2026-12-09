@@ -19,7 +19,6 @@ lives in `dual-boot/`:
 - `dual-boot/workflows/` — step-by-step procedures (`setup-workflow.md`, `cleanup-workflow.md`)
 - `dual-boot/references/` — supporting docs (code patterns, CI, Gemfile examples, deprecation tracking)
 - `dual-boot/examples/` — worked examples
-- `dual-boot/CHANGELOG.md` — version history
 
 Top-level files:
 
@@ -92,7 +91,7 @@ contradict any of them, stop and surface the conflict instead of shipping.
   SKILL.md's "Available Resources" section so Claude can discover it at runtime.
 - **Trigger patterns matter.** New user phrasings that should activate the skill go
   in SKILL.md's "Trigger Patterns" section.
-- **Update `dual-boot/CHANGELOG.md`** for user-visible changes to the skill.
+- **Explain why in the commit body** of each change; release notes are generated from the merged PRs.
 - **Keep examples runnable and minimal.** Don't invent app-specific detail users
   won't have.
 - **Don't add emojis** unless the surrounding file already uses them.
