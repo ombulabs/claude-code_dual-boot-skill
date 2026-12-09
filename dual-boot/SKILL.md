@@ -194,8 +194,3 @@ See `workflows/cleanup-workflow.md` for the complete post-upgrade cleanup proces
 | `next bundle exec rspec` | Run tests with the next dependency set |
 | `BUNDLE_GEMFILE=Gemfile.next bundle exec rails server` | Start server with next version |
 | `BUNDLE_GEMFILE=Gemfile.next bundle exec rspec` | Alternative to `next` command |
-
----
-
-See [CHANGELOG.md](CHANGELOG.md) for version history and current version.
-
